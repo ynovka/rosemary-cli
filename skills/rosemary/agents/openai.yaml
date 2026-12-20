@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rosemary"
+  short_description: "Управление проектами Rosemary через Rust CLI"
+  default_prompt: "Используй $rosemary для проверки черновика и истории деплоев Rosemary."
