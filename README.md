@@ -35,7 +35,9 @@ rosemary-cli docs refresh
 
 ## Подключение панели
 
-На [странице аккаунта](https://rosemary.meek-dev.com/account) выберите **Where you're signed in → Create token**. Вставьте токен в скрытый запрос терминала. Для CI используйте секрет `ROSEMARY_TOKEN` или `login --stdin`. Серверные ключи из раздела Keys предназначены для игровых серверов.
+`rosemary-cli login` открывает браузер. Если открыть его не удалось, CLI выводит ссылку. На [странице аккаунта](https://rosemary.meek-dev.com/account) выберите **Where you're signed in → Create token**. Вставьте токен в скрытый запрос терминала. Для SSH и чатов есть `rosemary-cli login --headless` (также `--headles`). Команда печатает ссылку без запуска браузера. В терминале она затем запрашивает токен, а без интерактивного ввода завершается без авторизации. Не отправляйте токен в чат.
+
+Для CI используйте секрет `ROSEMARY_TOKEN` или `login --stdin`. Серверные ключи из раздела Keys предназначены для игровых серверов.
 
 ```bash
 rosemary-cli login

@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,
     fs,
-    io::{self, Read, Write},
+    io::{self, IsTerminal, Read, Write},
     path::PathBuf,
 };
 
@@ -26,8 +26,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Save a verified account token from the hidden prompt or stdin
+    /// Open the Rosemary account page and save a verified token
     Login {
+        /// Print the token page URL instead of opening a browser
+        #[arg(long, visible_alias = "headles")]
+        headless: bool,
+        /// Read one token from stdin without opening a browser
         #[arg(long)]
         stdin: bool,
     },
@@ -248,7 +252,20 @@ fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
         Cmd::Docs(cmd) => docs::run(cmd),
-        Cmd::Login { stdin } => {
+        Cmd::Login { stdin, headless } => {
+            let url = format!("{SITE}/account");
+            if headless || (!stdin && webbrowser::open(&url).is_err()) {
+                println!("{url}");
+            }
+            if !stdin {
+                eprintln!("Select Where you're signed in → Create token.");
+                if !io::stdin().is_terminal() {
+                    eprintln!(
+                        "No token saved. Run rosemary-cli login in a terminal or use --stdin."
+                    );
+                    return Ok(());
+                }
+            }
             let token = if stdin {
                 let mut t = String::new();
                 io::stdin().read_line(&mut t)?;
